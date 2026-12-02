@@ -60,26 +60,26 @@ data:
         module: ejabberd_http
         tls: true
         request_handlers:
-        /admin: ejabberd_web_admin
-        /api: mod_http_api
-        /bosh: mod_bosh
-        /captcha: ejabberd_captcha
-        /upload: mod_http_upload
-        /oauth: ejabberd_oauth
-        /websocket: ejabberd_http_ws
+          /admin: ejabberd_web_admin
+          /api: mod_http_api
+          /bosh: mod_bosh
+          /captcha: ejabberd_captcha
+          /upload: mod_http_upload
+          /oauth: ejabberd_oauth
+          /websocket: ejabberd_http_ws
       -
         port: PORT_HTTP
         ip: "0.0.0.0"
         module: ejabberd_http
         custom_headers:
-        "Access-Control-Allow-Origin": "*"
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
-        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With"
+          "Access-Control-Allow-Origin": "*"
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
+          "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With"
         request_handlers:
-        /admin: ejabberd_web_admin
-        /api: mod_http_api
-        /bosh: mod_bosh
-        /websocket: ejabberd_http_ws
+          /admin: ejabberd_web_admin
+          /api: mod_http_api
+          /bosh: mod_bosh
+          /websocket: ejabberd_http_ws
       -
         port: PORT_BROWSER
         ip: "::"
