@@ -109,7 +109,7 @@ data:
     acl:
       local:
         user_regexp: ""
-    loopback:
+      loopback:
         ip:
           - 127.0.0.0/8
           - ::1/128
