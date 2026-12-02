@@ -237,8 +237,8 @@ data:
           - flat
           - pep
         force_node_config:
-        ## Avoid buggy clients to make their bookmarks public
-        storage:bookmarks:
+          ## Avoid buggy clients to make their bookmarks public
+          storage:bookmarks:
             access_model: whitelist
       mod_push: {}
       mod_push_keepalive: {}
