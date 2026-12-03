@@ -19,7 +19,7 @@ spec:
           image: stevanmosquetti/openplaud-srv-admin:1.0
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 8080 # Default Spring Boot port
+            - containerPort: 8082 # Default Spring Boot port
           envFrom:
             - configMapRef:
                 name: openplaud-srv-admin-config
