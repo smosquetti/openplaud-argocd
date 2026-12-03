@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openplaud-srv-admin-config
+data:
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/openplaud"
+  SPRING_DATASOURCE_USERNAME: "admin"
+  SPRING_DATA_REDIS_HOST: "redis-service"
+  SPRING_DATA_REDIS_PORT: "6379"
+  EJABBERD_BASE_URL: "http://ejabberd-service:5280/api"
+  EJABBERD_HOST: "localhost"
+  EJABBERD_MUC_SERVICE: "conference"
+  EJABBERD_USERNAME: "admin@localhost"
