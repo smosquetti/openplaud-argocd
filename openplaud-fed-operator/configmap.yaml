@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openplaud-fed-operator-config
+  labels:
+    app: openplaud-fed-operator
+data:
+  API_BASE_URL: "http://openplaud-srv-admin-svc:8082/api/v1"
+  NODE_ENV: "production"
