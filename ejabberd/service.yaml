@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: ejabberd-service
+  name: ejabberd-svc
 spec:
   type: ClusterIP
   selector:
