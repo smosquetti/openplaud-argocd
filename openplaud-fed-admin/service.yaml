@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: openplaud-fed-admin-svc
+  labels:
+    app: openplaud-fed-admin
+spec:
+  type: ClusterIP
+  selector:
+    app: openplaud-fed-admin
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8083
+      targetPort: http
