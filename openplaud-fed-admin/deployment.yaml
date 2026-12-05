@@ -19,7 +19,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: openplaud-fed-admin
-          image: stevanmosquetti/openplaud-fed-admin:latest
+          image: stevanmosquetti/openplaud-fed-admin:1.0
           imagePullPolicy: Always
           ports:
             - name: http
