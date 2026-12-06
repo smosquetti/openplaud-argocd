@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: openplaud
+spec:
+  generators:
+    - list:
+        elements:
+          - app: ejabberd
+          - app: openplaud-fed-admin
+          - app: openplaud-fed-client
+          - app: openplaud-fed-operator
+          - app: openplaud-srv-admin
+          - app: postgresql
+          - app: redis
+  template:
+    metadata:
+      name: "{{app}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/smosquetti/openplaud-argocd.git
+        targetRevision: main
+        path: "{{app}}/"
+      destination:
+        server: "{{server}}"
+        namespace: openplaud
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
+        automated:
+          prune: true
+          selfHeal: true
