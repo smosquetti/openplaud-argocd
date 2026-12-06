@@ -31,7 +31,13 @@ spec:
             - name: postgres-storage
               mountPath: /var/lib/postgresql/data
               subPath: postgres # Avoids mount conflicts with lost+found directories
+            - name: schema
+              mountPath: /docker-entrypoint-initdb.d/schema.sql
+              subPath: schema.sql
       volumes:
         - name: postgres-storage
           persistentVolumeClaim:
             claimName: {{ .Values.pvcName }}
+        - name: schema
+          configMap:
+            name: {{ .Values.configMapName }}

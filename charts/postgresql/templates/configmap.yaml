@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configMapName }}
+  labels:
+    app: {{ .Values.deploymentName }}
+data:
+  schema.sql: |
+    CREATE TABLE operators (
+        id UUID PRIMARY KEY,
+        name VARCHAR NOT NULL,
+        username VARCHAR NOT NULL,
+        email VARCHAR NOT NULL
+    );
+    CREATE TABLE groups (
+        id UUID PRIMARY KEY,
+        name VARCHAR NOT NULL,
+        node VARCHAR NOT NULL,
+        service VARCHAR NOT NULL
+    );
+    CREATE TABLE operator_groups (
+        operator_id UUID NOT NULL REFERENCES operators (id),
+        group_id UUID NOT NULL REFERENCES groups (id),
+        PRIMARY KEY (operator_id, group_id)
+    );

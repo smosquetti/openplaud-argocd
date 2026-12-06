@@ -3,6 +3,7 @@ deploymentName: postgres
 serviceName: postgres-svc
 secretName: postgres-secret
 pvcName: postgres-pvc
+configMapName: postgres-schema
 
 image:
   repository: postgres

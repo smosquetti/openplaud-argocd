@@ -32,6 +32,8 @@ spec:
           env:
             - name: ERLANG_NODE_ARG
               value: {{ .Values.env.ERLANG_NODE_ARG | quote }}
+            - name: CTL_ON_START
+              value: {{ .Values.env.CTL_ON_START | quote }}
           resources:
 {{ toYaml .Values.resources | indent 12 }}
           volumeMounts:
