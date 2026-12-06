@@ -20,7 +20,7 @@ spec:
       project: default
       source:
         repoURL: https://github.com/smosquetti/openplaud-argocd.git
-        targetRevision: main
+        targetRevision: develop
         path: "charts/{{app}}"
       destination:
         name: k3d-openplaud-dev-cluster
