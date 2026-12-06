@@ -23,7 +23,8 @@ spec:
         targetRevision: main
         path: "{{app}}/"
       destination:
-        server: "{{server}}"
+        name: k3d-openplaud-dev-cluster
+        server: https://192.168.15.159:32931
         namespace: openplaud
       syncPolicy:
         syncOptions:
