@@ -18,7 +18,7 @@ spec:
     metadata:
       name: "{{app}}"
     spec:
-      project: default
+      project: openplaud
       source:
         repoURL: https://github.com/smosquetti/openplaud-argocd.git
         targetRevision: develop
