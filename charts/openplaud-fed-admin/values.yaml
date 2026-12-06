@@ -1,0 +1,24 @@
+# Resource names are referenced by other OpenPlaud apps — keep them stable.
+deploymentName: openplaud-fed-admin
+serviceName: openplaud-fed-admin-svc
+configMapName: openplaud-fed-admin-config
+
+image:
+  repository: stevanmosquetti/openplaud-fed-admin
+  tag: "1.0"
+  pullPolicy: Always
+
+replicas: 1
+port: 3000
+servicePort: 80
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+config:
+  API_BASE_URL: "http://openplaud-srv-admin-svc:8082/api/v1"

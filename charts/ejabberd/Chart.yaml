@@ -1,0 +1,9 @@
+apiVersion: v2
+name: ejabberd
+description: XMPP server (ejabberd/ecs) for OpenPlaud
+type: application
+version: 0.1.0
+appVersion: "latest"
+keywords:
+  - ejabberd
+  - xmpp
