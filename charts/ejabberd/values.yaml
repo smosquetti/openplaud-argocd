@@ -19,6 +19,11 @@ resources:
 
 env:
   ERLANG_NODE_ARG: "ejabberd@localhost"
+  # Built-in ejabberdctl hook: runs after the node reaches the started state.
+  # Registers the admin user when the database is fresh (app creation). The "!"
+  # prefix makes a failure non-fatal (no server halt) and a re-run on an existing
+  # user is a harmless conflict that never resets the admin password.
+  CTL_ON_START: "! register admin localhost admin"
 
 service:
   type: ClusterIP
