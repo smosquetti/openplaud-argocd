@@ -1,0 +1,25 @@
+# Resource names are referenced by other OpenPlaud apps — keep them stable.
+deploymentName: openplaud-fed-operator
+serviceName: openplaud-fed-operator-svc
+configMapName: openplaud-fed-operator-config
+
+image:
+  repository: stevanmosquetti/openplaud-fed-operator
+  tag: "1.0"
+  pullPolicy: Always
+
+replicas: 2
+port: 3000
+servicePort: 80
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+config:
+  API_BASE_URL: "http://openplaud-srv-admin-svc:8082/api/v1"
+  NODE_ENV: "production"

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configMapName }}
+data:
+  ejabberd.yml: |
+{{ .Values.config.ejabberdYaml | indent 4 }}

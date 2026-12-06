@@ -1,0 +1,17 @@
+# Resource names are referenced by other OpenPlaud apps — keep them stable.
+deploymentName: redis
+serviceName: redis-svc
+
+image:
+  repository: redis
+  tag: "7-alpine"
+
+replicas: 1
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"

@@ -1,0 +1,28 @@
+# Resource names are referenced by other OpenPlaud apps — keep them stable.
+deploymentName: openplaud-fed-client
+serviceName: openplaud-fed-client-svc
+configMapName: openplaud-fed-client-config
+
+image:
+  repository: stevanmosquetti/openplaud-fed-client
+  tag: "1.0"
+  pullPolicy: Always
+
+replicas: 2
+port: 3000
+servicePort: 80
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+config:
+  NODE_ENV: "production"
+  HOSTNAME: "0.0.0.0"
+  PORT: "3000"
+  # Internal Kubernetes service URL or external backend URL for app/api/proxy
+  API_BASE_URL: "http://openplaud-srv-admin-svc:8082/api/v1"

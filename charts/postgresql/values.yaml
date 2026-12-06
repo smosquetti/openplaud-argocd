@@ -1,0 +1,21 @@
+# Resource names are referenced by other OpenPlaud apps — keep them stable.
+deploymentName: postgres
+serviceName: postgres-svc
+secretName: postgres-secret
+pvcName: postgres-pvc
+
+image:
+  repository: postgres
+  tag: "17-alpine"
+
+replicas: 1
+
+storage:
+  size: 5Gi
+  accessModes:
+    - ReadWriteOnce
+
+secret:
+  POSTGRES_DB: openplaud
+  POSTGRES_USER: admin
+  POSTGRES_PASSWORD: admin

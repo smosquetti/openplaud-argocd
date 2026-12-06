@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.deploymentName }}
+  labels:
+    app: {{ .Values.deploymentName }}
+spec:
+  replicas: {{ .Values.replicas }}
+  strategy:
+    type: Recreate # Prevents Mnesia database locks during updates
+  selector:
+    matchLabels:
+      app: {{ .Values.deploymentName }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.deploymentName }}
+    spec:
+      containers:
+        - name: {{ .Values.deploymentName }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          {{- with .Values.image.pullPolicy }}
+          imagePullPolicy: {{ . }}
+          {{- end }}
+          ports:
+            - name: xmpp-c2s
+              containerPort: 5222
+            - name: xmpp-s2s
+              containerPort: 5269
+            - name: http-admin
+              containerPort: 5443
+          env:
+            - name: ERLANG_NODE_ARG
+              value: {{ .Values.env.ERLANG_NODE_ARG | quote }}
+          resources:
+{{ toYaml .Values.resources | indent 12 }}
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/ejabberd/conf/ejabberd.yml
+              subPath: ejabberd.yml
+            - name: database-volume
+              mountPath: /opt/ejabberd/database
+      volumes:
+        - name: config-volume
+          configMap:
+            name: {{ .Values.configMapName }}
+        - name: database-volume
+          emptyDir: {} # Replace with a PersistentVolumeClaim (PVC) for production

@@ -1,0 +1,36 @@
+# Resource names are referenced by other OpenPlaud apps — keep them stable.
+deploymentName: openplaud-srv-admin
+serviceName: openplaud-srv-admin-svc
+configMapName: openplaud-srv-admin-config
+secretName: openplaud-srv-admin-secret
+
+image:
+  repository: stevanmosquetti/openplaud-srv-admin
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+
+replicas: 2
+port: 8080
+servicePort: 8082
+
+resources:
+  requests:
+    cpu: "200m"
+    memory: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+config:
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres-svc:5432/openplaud"
+  SPRING_DATASOURCE_USERNAME: "admin"
+  SPRING_DATA_REDIS_HOST: "redis-svc"
+  SPRING_DATA_REDIS_PORT: "6379"
+  EJABBERD_BASE_URL: "http://ejabberd-svc:5280/api"
+  EJABBERD_HOST: "localhost"
+  EJABBERD_MUC_SERVICE: "conference"
+  EJABBERD_USERNAME: "admin@localhost"
+
+secret:
+  SPRING_DATASOURCE_PASSWORD: "admin"
+  EJABBERD_PASSWORD: "admin"
