@@ -11,6 +11,7 @@ spec:
           - app: openplaud-fed-client
           - app: openplaud-fed-operator
           - app: openplaud-srv-admin
+          - app: kube-prometheus-stack
           - app: postgresql
           - app: redis
   template:
