@@ -19,7 +19,7 @@ ingress:
       serviceName: kube-prometheus-stack-grafana
       servicePort: 80
     - host: xmpp.localtest.me
-      path: /ws
+      path: /websocket
       pathType: Exact
       serviceName: ejabberd-svc
       servicePort: 5280
