@@ -5,7 +5,7 @@ configMapName: openplaud-fed-operator-config
 
 image:
   repository: stevanmosquetti/openplaud-fed-operator
-  tag: "1.1"
+  tag: "1.2"
   pullPolicy: Always
 
 replicas: 2
