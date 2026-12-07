@@ -1,7 +1,13 @@
 ingress:
   enabled: true
   className: traefik
-  annotations: {}
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+  tls:
+    - secretName: openplaud-dev-tls
+      hosts:
+        - "*.openplaud.dev"
+        - openplaud.dev
   hosts:
     - host: client.openplaud.dev
       serviceName: openplaud-fed-client-svc
