@@ -25,7 +25,7 @@ spec:
         path: "charts/{{app}}"
       destination:
         name: k3d-openplaud-dev-cluster
-        namespace: openplaud
+        namespace: default
       syncPolicy:
         syncOptions:
           - CreateNamespace=true
