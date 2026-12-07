@@ -18,3 +18,8 @@ ingress:
     - host: grafana.localtest.me
       serviceName: kube-prometheus-stack-grafana
       servicePort: 80
+    - host: xmpp.localtest.me
+      path: /ws
+      pathType: Exact
+      serviceName: ejabberd-svc
+      servicePort: 5280
