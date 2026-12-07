@@ -3,22 +3,22 @@ ingress:
   className: traefik
   annotations: {}
   hosts:
-    - host: client.localtest.me
+    - host: client.openplaud.dev
       serviceName: openplaud-fed-client-svc
       servicePort: 80
-    - host: admin.localtest.me
+    - host: admin.openplaud.dev
       serviceName: openplaud-fed-admin-svc
       servicePort: 80
-    - host: operator.localtest.me
+    - host: operator.openplaud.dev
       serviceName: openplaud-fed-operator-svc
       servicePort: 80
-    - host: api-admin.localtest.me
+    - host: api-admin.openplaud.dev
       serviceName: openplaud-srv-admin-svc
       servicePort: 8082
-    - host: grafana.localtest.me
+    - host: grafana.openplaud.dev
       serviceName: kube-prometheus-stack-grafana
       servicePort: 80
-    - host: xmpp.localtest.me
+    - host: xmpp.openplaud.dev
       path: /websocket
       pathType: Exact
       serviceName: ejabberd-svc
