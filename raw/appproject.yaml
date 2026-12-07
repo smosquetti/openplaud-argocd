@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: openplaud
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://github.com/smosquetti/openplaud-argocd.git
+  destinations:
+    - name: k3d-openplaud-dev-cluster
+      namespace: default
+      server: https://192.168.15.159:32931
+    - name: k3d-openplaud-dev-cluster
+      namespace: kube-system
+      server: https://192.168.15.159:32931
+    - name: k3d-openplaud-dev-cluster
+      namespace: monitoring # Add if deploying kube-prometheus-stack to 'monitoring'
+      server: https://192.168.15.159:32931
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+    - group: admissionregistration.k8s.io
+      kind: MutatingWebhookConfiguration
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+    - group: apiregistration.k8s.io
+      kind: APIService
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
