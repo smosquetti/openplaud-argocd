@@ -1,0 +1,20 @@
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  hosts:
+    - host: client.localtest.me
+      serviceName: openplaud-fed-client-svc
+      servicePort: 80
+    - host: admin.localtest.me
+      serviceName: openplaud-fed-admin-svc
+      servicePort: 80
+    - host: operator.localtest.me
+      serviceName: openplaud-fed-operator-svc
+      servicePort: 80
+    - host: api-admin.localtest.me
+      serviceName: openplaud-srv-admin-svc
+      servicePort: 8082
+    - host: grafana.localtest.me
+      serviceName: kube-prometheus-stack-grafana
+      servicePort: 80
