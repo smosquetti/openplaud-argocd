@@ -5,7 +5,7 @@ configMapName: openplaud-fed-client-config
 
 image:
   repository: stevanmosquetti/openplaud-fed-client
-  tag: "1.5"
+  tag: "demo"
   pullPolicy: Always
 
 replicas: 2

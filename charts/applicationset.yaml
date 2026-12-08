@@ -11,7 +11,6 @@ spec:
           - app: openplaud-fed-client
           - app: openplaud-fed-operator
           - app: openplaud-srv-admin
-          - app: kube-prometheus-stack
           - app: postgresql
           - app: redis
           - app: openplaud-ingress
@@ -30,7 +29,6 @@ spec:
       syncPolicy:
         syncOptions:
           - CreateNamespace=true
-          - ServerSideApply=true
         automated:
           prune: true
           selfHeal: true
