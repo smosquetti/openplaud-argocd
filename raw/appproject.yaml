@@ -7,11 +7,11 @@ spec:
   sourceRepos:
     - https://github.com/smosquetti/openplaud-argocd.git
   destinations:
-    - name: k3d-openplaud-dev-cluster
+    - name: k3d-openplaud-demo-cluster
       namespace: default
-    - name: k3d-openplaud-dev-cluster
+    - name: k3d-openplaud-demo-cluster
       namespace: kube-system
-    - name: k3d-openplaud-dev-cluster
+    - name: k3d-openplaud-demo-cluster
       namespace: monitoring # Add if deploying kube-prometheus-stack to 'monitoring'
   clusterResourceWhitelist:
     - group: ""

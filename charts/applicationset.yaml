@@ -24,7 +24,7 @@ spec:
         targetRevision: demo
         path: "charts/{{app}}"
       destination:
-        name: k3d-openplaud-dev-cluster
+        name: k3d-openplaud-demo-cluster
         namespace: default
       syncPolicy:
         syncOptions:
