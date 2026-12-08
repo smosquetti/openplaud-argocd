@@ -103,8 +103,12 @@ config:
         shaper: s2s_shaper
       -
         port: PORT_HTTP_TLS
-        ip: "::"
+        ip: "0.0.0.0"
         module: ejabberd_http
+        custom_headers:
+          "Access-Control-Allow-Origin": "*"
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
+          "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With"
         tls: true
         request_handlers:
           /admin: ejabberd_web_admin
