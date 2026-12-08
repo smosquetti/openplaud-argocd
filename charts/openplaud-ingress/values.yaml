@@ -28,4 +28,4 @@ ingress:
       path: /websocket
       pathType: Exact
       serviceName: ejabberd-svc
-      servicePort: 5280
+      servicePort: 5443
