@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: openplaud-fed-admin-config
-  labels:
-    app: openplaud-fed-admin
-data:
-  API_BASE_URL: "http://openplaud-srv-admin-svc:8082/api/v1"
